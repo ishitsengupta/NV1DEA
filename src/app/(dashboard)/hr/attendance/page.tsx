@@ -1,7 +1,6 @@
-import { getAllAttendance } from '@/app/actions/attendance'
+import AttendanceView from '@/components/views/AttendanceView'
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ date?: string }> }) {
   const { date } = await searchParams
-  const data = await getAllAttendance(date)
-  return <pre className="text-xs">{JSON.stringify(data, null, 2)}</pre>
+  return <AttendanceView base="/hr/attendance" date={date} />
 }

@@ -1,12 +1,7 @@
-import { connection } from 'next/server'
-import { getStaffDashboard } from '@/app/actions/dashboard'
-import { todayISO } from '@/lib/date'
+import { Suspense } from 'react'
+import { DashboardSkeleton } from '@/components/ui/Skeleton'
+import StaffDashboard from '@/components/views/StaffDashboard'
 
-export default async function Page() {
-  await connection()
-
-  const today = todayISO(new Date())
-  const data = await getStaffDashboard(today)
-
-  return <pre className="text-xs">{JSON.stringify(data, null, 2)}</pre>
+export default function Page() {
+  return <Suspense fallback={<DashboardSkeleton />}><StaffDashboard title="Overview" /></Suspense>
 }

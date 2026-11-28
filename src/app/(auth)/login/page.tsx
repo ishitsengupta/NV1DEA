@@ -5,14 +5,10 @@ import { toast } from 'sonner'
 import { login } from '@/app/actions/auth'
 import { loginSchema, type LoginInput } from '@/lib/validations/auth'
 import { Button } from '@/components/ui/button'
+import { Field, inputCls } from '@/components/ui/bits'
 
-// bare-bones on purpose, restyle it however you want. The wiring is the important part.
 export default function LoginPage() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<LoginInput>({ resolver: zodResolver(loginSchema) })
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginInput>({ resolver: zodResolver(loginSchema) })
 
   async function onSubmit(values: LoginInput) {
     const res = await login(values) // on success the server redirects, so we only handle errors
@@ -20,13 +16,18 @@ export default function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-3">
-      <h1 className="text-xl font-semibold">Log in</h1>
-      <input type="email" placeholder="Email" className="rounded border px-3 py-2" {...register('email')} />
-      {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
-      <input type="password" placeholder="Password" className="rounded border px-3 py-2" {...register('password')} />
-      {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
-      <Button type="submit" disabled={isSubmitting}>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-4 rounded-lg border bg-card p-6">
+      <div>
+        <h1 className="text-lg font-semibold tracking-tight">Welcome back</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Log in with your work email.</p>
+      </div>
+      <Field label="Email" error={errors.email?.message}>
+        <input type="email" autoComplete="email" className={inputCls} {...register('email')} />
+      </Field>
+      <Field label="Password" error={errors.password?.message}>
+        <input type="password" autoComplete="current-password" className={inputCls} {...register('password')} />
+      </Field>
+      <Button type="submit" size="lg" disabled={isSubmitting} className="mt-1">
         {isSubmitting ? 'Logging in...' : 'Log in'}
       </Button>
     </form>
